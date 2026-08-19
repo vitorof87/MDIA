@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proposta de Pacotes — M.D.I.A Marketing Digital com IA</title>
+<style>
+  :root{
+    --bg: #FAF9F4;
+    --surface: #FFFFFF;
+    --surface-2: #F1EEE6;
+    --plum: #4E4660;
+    --plum-2: #3C3650;
+    --mint: #E0FFD1;
+    --mint-dim: #C3EEB0;
+    --text: #221F2B;
+    --text-muted: #6E6B78;
+    --text-on-plum: #EFEAF7;
+    --text-muted-on-plum: #B4ABC7;
+    --line: rgba(34,31,43,0.14);
+    --line-on-plum: rgba(239,234,247,0.16);
+    --title-font: 'Aptos Narrow', 'Calibri Light', Calibri, sans-serif;
+    --info-font: 'Calibri', 'Carlito', Arial, sans-serif;
+    --body-font: 'Calibri Light', 'Calibri', 'Carlito', Arial, sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family: var(--body-font); font-weight:300;
+    background: var(--bg); color: var(--text);
+    -webkit-font-smoothing: antialiased;
+  }
+  a{color:inherit; text-decoration:none;}
+  ul{list-style:none;}
+  button{font-family:inherit; cursor:pointer;}
+
+  .wrap{ max-width:1080px; margin:0 auto; padding:0 28px; }
+  @media (max-width:640px){ .wrap{padding:0 20px;} }
+
+  .eyebrow{
+    font-family: var(--info-font); font-weight:700; font-size:12.5px; letter-spacing:.12em; text-transform:uppercase;
+    display:inline-flex; align-items:center; gap:8px; color: var(--mint);
+  }
+  .eyebrow::before{ content:""; width:7px; height:7px; border-radius:50%; background:currentColor; }
+
+  header.top{
+    background: var(--plum); color: var(--text-on-plum);
+    padding: 22px 0;
+  }
+  .top__row{ display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; }
+  .logo{ font-family:var(--title-font); font-weight:700; font-size:15.5px; display:flex; align-items:center; gap:9px; }
+  .logo__mark{ width:10px; height:10px; background:var(--mint); border-radius:3px; transform:rotate(45deg); flex-shrink:0; }
+  .back-link{ font-family:var(--info-font); font-weight:700; font-size:13px; color:var(--text-muted-on-plum); }
+  .back-link:hover{ color: var(--mint); }
+
+  .intro{ background: var(--plum); color: var(--text-on-plum); padding: 60px 0 80px; }
+  .intro h1{
+    font-family: var(--title-font); font-weight:700; font-size: clamp(28px,4vw,42px);
+    line-height:1.12; letter-spacing:-0.01em; margin: 14px 0 16px; max-width:16ch;
+  }
+  .intro p{ font-family:var(--body-font); font-weight:300; color: var(--text-muted-on-plum); font-size:16px; line-height:1.65; max-width:52ch; }
+  .intro .client-tag{
+    display:inline-block; margin-top:22px; font-family:var(--info-font); font-weight:700; font-size:12.5px;
+    color: var(--mint); border:1px solid var(--line-on-plum); padding:7px 13px; border-radius:999px;
+  }
+
+  main{ padding: 72px 0 90px; }
+
+  .offer-grid{ display:grid; grid-template-columns: repeat(3,1fr); gap:20px; align-items:stretch; }
+  @media (max-width:900px){ .offer-grid{ grid-template-columns:1fr; } }
+  .offer-card{
+    background:var(--surface); border:1px solid var(--line); border-radius:18px;
+    padding:30px 26px; display:flex; flex-direction:column;
+  }
+  .offer-card--highlight{
+    border-color: var(--plum);
+    box-shadow: 0 18px 40px -22px rgba(78,70,96,0.35);
+    transform: translateY(-8px);
+  }
+  @media (max-width:900px){ .offer-card--highlight{ transform:none; } }
+  .offer-card__badge{
+    align-self:flex-start; font-family:var(--info-font); font-weight:700; font-size:10.5px; text-transform:uppercase; letter-spacing:.06em;
+    background: var(--plum); color:var(--mint); padding:5px 10px; border-radius:999px; margin-bottom:14px;
+  }
+  .offer-card h3{ font-family:var(--title-font); font-weight:700; font-size:21px; margin-bottom:6px; }
+  .offer-card .price{ font-family:var(--info-font); font-weight:700; font-size:26px; margin:10px 0 4px; color: var(--plum); }
+  .offer-card .price span{ font-size:12px; color:var(--text-muted); font-family:var(--body-font); font-weight:300; }
+  .offer-card .desc{ font-family:var(--body-font); font-weight:300; font-size:13.5px; color:var(--text-muted); margin-bottom:22px; }
+  .offer-card ul{ margin-bottom:26px; flex:1; }
+  .offer-card li{
+    font-family:var(--body-font); font-weight:300; font-size:14px; padding:9px 0; border-top:1px solid var(--line);
+    display:flex; gap:10px; align-items:flex-start;
+  }
+  .offer-card li:first-child{ border-top:none; }
+  .offer-card li svg{ flex-shrink:0; margin-top:3px; }
+
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    font-family: var(--info-font); font-weight:700; font-size:14px;
+    padding:11px 20px; border-radius:999px; border:1px solid transparent;
+    transition: transform .18s ease, background .18s ease;
+  }
+  .btn:hover{ transform: translateY(-1px); }
+  .btn--full{ width:100%; }
+  .btn--mint{ background: var(--mint); color:var(--plum); }
+  .btn--mint:hover{ background:var(--mint-dim); }
+  .btn--plum{ background: var(--plum); color:var(--mint); }
+  .btn--plum:hover{ background:var(--plum-2); }
+  .btn--ghost{ border-color: var(--line); color:var(--text); }
+  .btn--ghost:hover{ border-color: var(--plum); color:var(--plum); }
+  .btn--ghost-on-plum{ border-color: var(--line-on-plum); color:var(--text-on-plum); }
+  .btn--ghost-on-plum:hover{ border-color: var(--mint); color:var(--mint); }
+
+  .addons{
+    margin-top:56px; background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:30px 32px;
+  }
+  .addons h2{ font-family:var(--title-font); font-weight:700; font-size:19px; margin-bottom:16px; }
+  .addons-grid{ display:grid; grid-template-columns: repeat(3,1fr); gap:18px; }
+  @media (max-width:760px){ .addons-grid{ grid-template-columns:1fr; } }
+  .addon{ padding:14px 0; border-top:1px solid var(--line); }
+  .addon:nth-child(-n+3){ border-top:none; }
+  @media (max-width:760px){ .addon:nth-child(-n+3){ border-top:1px solid var(--line); } .addon:first-child{ border-top:none; } }
+  .addon b{ font-family:var(--info-font); font-weight:700; font-size:14px; display:block; margin-bottom:4px; }
+  .addon span{ font-family:var(--body-font); font-weight:300; font-size:13px; color:var(--text-muted); }
+
+  .confirm{
+    margin-top:56px; background: var(--plum); color: var(--text-on-plum);
+    border-radius:18px; padding:40px 36px; text-align:center;
+  }
+  .confirm h2{ font-family:var(--title-font); font-weight:700; font-size:24px; margin-bottom:10px; }
+  .confirm p{ font-family:var(--body-font); font-weight:300; color: var(--text-muted-on-plum); font-size:14.5px; max-width:44ch; margin: 0 auto 26px; }
+  .confirm-actions{ display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+  .valid-note{ margin-top:18px; font-family:var(--info-font); font-weight:700; font-size:11.5px; color: var(--text-muted-on-plum); }
+
+  footer{ background: var(--bg); border-top:1px solid var(--line); padding:26px 0; }
+  footer .wrap{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+  footer span{ font-family:var(--body-font); font-weight:300; font-size:12px; color: var(--text-muted); }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top__row">
+    <span class="logo"><span class="logo__mark"></span> M.D.I.A MARKETING DIGITAL COM IA</span>
+    <a href="portfolio-marketing.html" class="back-link">← Voltar ao portfólio</a>
+  </div>
+</header>
+
+<section class="intro">
+  <div class="wrap">
+    <span class="eyebrow">Proposta personalizada</span>
+    <h1>Pacotes pensados para o que conversamos</h1>
+    <p>Depois do diagnóstico gratuito, esta é a proposta de pacotes recomendada para o seu momento atual — com base no que vimos em engajamento, mídia e geração de leads.</p>
+    <span class="client-tag">Preparado para: [nome do cliente / empresa]</span>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <div class="offer-grid">
+
+    <div class="offer-card">
+      <h3>Starter</h3>
+      <div class="price">R$ 1.490<span>/mês</span></div>
+      <div class="desc">Presença consistente para marcas começando agora.</div>
+      <ul>
+        <li><svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M2 8L6 12L13 3" stroke="#4E4660" stroke-width="2"/></svg> 8 posts/reels por mês</li>
+        <li><svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M2 8L6 12L13 3" stroke="#4E4660" stroke-width="2"/></svg> Calendário editorial mensal</li>
+        <li><svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M2 8L6 12L13 3" stroke="#4E4660" stroke-width="2"/></svg> Relatório de engajamento</li>
+      </ul>
+      <a href="#confirmar" class="btn btn--ghost btn--full">Escolher Starter</a>
+    </div>
+
+    <div class="offer-card offer-card--highlight">
+      <span class="offer-card__badge">Recomendado para você</span>
+      <h3>Growth</h3>
+      <div class="price">R$ 2.980<span>/mês</span></div>
+      <div class="desc">Produção + mídia paga para acelerar geração de leads.</div>
+      <ul>
+        <li><svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M2 8L6 12L13 3" stroke="#4E4660" stroke-width="2"/></svg> 16 posts/reels por mês</li>
+        <li><svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M2 8L6 12L13 3" stroke="#4E4660" stroke-width="2"/></svg> Gestão de tráfego pago</li>
+        <li><svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M2 8L6 12L13 3" stroke="#4E4660" stroke-width="2"/></svg> Painel de leads em tempo real</li>
+        <li><svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M2 8L6 12L13 3" stroke="#4E4660" stroke-width="2"/></svg> Reunião quinzenal de performance</li>
+      </ul>
+      <a href="#confirmar" class="btn btn--plum btn--full">Escolher Growth</a>
+    </div>
+
+    <div class="offer-card">
+      <h3>Performance</h3>
+      <div class="price">R$ 5.400<span>/mês</span></div>
+      <div class="desc">Operação completa com produção premium e analytics dedicado.</div>
+      <ul>
+        <li><svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M2 8L6 12L13 3" stroke="#4E4660" stroke-width="2"/></svg> Produção audiovisual ilimitada</li>
+        <li><svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M2 8L6 12L13 3" stroke="#4E4660" stroke-width="2"/></svg> Estratégia multicanal</li>
+        <li><svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M2 8L6 12L13 3" stroke="#4E4660" stroke-width="2"/></svg> Dashboard comercial personalizado</li>
+        <li><svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M2 8L6 12L13 3" stroke="#4E4660" stroke-width="2"/></svg> Analista dedicado</li>
+      </ul>
+      <a href="#confirmar" class="btn btn--ghost btn--full">Escolher Performance</a>
+    </div>
+
+  </div>
+
+  <div class="addons">
+    <h2>Itens avulsos, se fizer sentido somar ao pacote</h2>
+    <div class="addons-grid">
+      <div class="addon"><b>+ Vídeo institucional</b><span>Produção única, sob orçamento à parte.</span></div>
+      <div class="addon"><b>+ Cobertura de evento</b><span>Diária de captação de foto e vídeo.</span></div>
+      <div class="addon"><b>+ Consultoria de dados</b><span>Sessão avulsa de leitura de resultados.</span></div>
+    </div>
+  </div>
+
+  <div class="confirm" id="confirmar">
+    <h2>Fechou? Vamos formalizar</h2>
+    <p>Responda esta mensagem confirmando o pacote escolhido, ou fale direto comigo para ajustar qualquer detalhe antes de começar.</p>
+    <div class="confirm-actions">
+      <a href="#" class="btn btn--mint">Confirmar no WhatsApp</a>
+      <a href="#" class="btn btn--ghost-on-plum">Enviar por e-mail</a>
+    </div>
+    <p class="valid-note">Proposta válida por 7 dias a partir do envio.</p>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 M.D.I.A Marketing Digital com IA</span>
+    <span>Página de proposta — não indexada, enviada individualmente após contato.</span>
+  </div>
+</footer>
+
+</body>
+</html>
